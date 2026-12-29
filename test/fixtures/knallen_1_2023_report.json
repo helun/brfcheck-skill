@@ -1,0 +1,264 @@
+{
+  "organizationInfo": {
+    "cooperativeName": "Brf Knallen 1",
+    "organizationNumber": "769617-2787",
+    "numberOfApartments": 184,
+    "areaBreakdown": {
+      "residentialAreaSqm": 13135,
+      "rentalAreaSqm": 992,
+      "commercialAreaSqm": 1018,
+      "garageAreaSqm": 0,
+      "totalAreaSqm": 18024
+    },
+    "buildingYear": 2007,
+    "valueYear": 2003,
+    "propertyDesignation": "Knallen 1, Stockholms kommun",
+    "accountingRuleset": "K3",
+    "groundLease": {
+      "hasGroundlease": true,
+      "groundleaseRenegotiationYear": 2031
+    },
+    "aktaForening": true,
+    "liabilityInsurance": false,
+    "fullValueInsurance": true,
+    "garageSpaces": 77,
+    "memberFees": {
+      "includedInFee": []
+    }
+  },
+  "reportYear": 2023,
+  "financialYears": [
+    {
+      "year": 2023,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 9482160,
+          "rentIncome": 6521140,
+          "otherOperatingIncome": 162654
+        },
+        "operatingExpenses": {
+          "totalOperatingExpenses": 19544775,
+          "totalPropertyCosts": 10163602,
+          "depreciationTangibleAssets": 8080211
+        },
+        "operatingIncome": -2953208,
+        "financialItems": {
+          "interestIncome": 90705,
+          "interestExpenses": 4374212,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": -7236715,
+        "incomeTaxExpense": 0,
+        "netIncome": -7236715
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "land": 0,
+              "buildings": 472653400,
+              "equipmentInstallations": 51758,
+              "constructionInProgress": 233298,
+              "totalTangible": 472938456
+            },
+            "financialAssets": {
+              "longTermDeposits": 0,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 0
+            },
+            "totalFixedAssets": 472938456
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 145257,
+              "rentReceivables": 0,
+              "otherReceivables": 168252,
+              "taxReceivables": 0,
+              "prepaidExpenses": 1145771,
+              "totalReceivables": 1459280
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 5512555,
+            "totalCurrentAssets": 6971835
+          },
+          "totalAssets": 479910291
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 423580860,
+            "buildingFund": 9445720,
+            "renovationFund": 0,
+            "otherFunds": 0,
+            "retainedEarnings": -60875304,
+            "netIncome": -7236715,
+            "totalEquity": 364914561
+          },
+          "longTermLiabilities": {
+            "mortgageLoans": 55500000,
+            "bankLoans": 0,
+            "otherLongTermLiabilities": 0,
+            "totalLongTerm": 55500000
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 55000000,
+            "accountsPayable": 1530010,
+            "memberDeposits": 572714,
+            "taxLiabilities": 242226,
+            "otherCurrentLiabilities": -96775,
+            "accruedExpenses": 2247555,
+            "deferredIncome": 0,
+            "totalCurrentLiabilities": 59495730
+          },
+          "totalEquityLiabilities": 479910291
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 9030429,
+          "rentIncome": 6150801,
+          "otherOperatingIncome": 58680
+        },
+        "operatingExpenses": {
+          "totalOperatingExpenses": 18681143,
+          "totalPropertyCosts": 9478720,
+          "depreciationTangibleAssets": 7997894
+        },
+        "operatingIncome": -3326711,
+        "financialItems": {
+          "interestIncome": 5588,
+          "interestExpenses": 1188187,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": -4509310,
+        "incomeTaxExpense": 0,
+        "netIncome": -4509310
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "land": 0,
+              "buildings": 479557831,
+              "equipmentInstallations": 97794,
+              "constructionInProgress": 233298,
+              "totalTangible": 479888923
+            },
+            "financialAssets": {
+              "longTermDeposits": 0,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 0
+            },
+            "totalFixedAssets": 479888923
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 171979,
+              "rentReceivables": 0,
+              "otherReceivables": 30878,
+              "taxReceivables": 0,
+              "prepaidExpenses": 1047601,
+              "totalReceivables": 1250458
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 5675425,
+            "totalCurrentAssets": 6925883
+          },
+          "totalAssets": 486814806
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 423580860,
+            "buildingFund": 8792870,
+            "renovationFund": 0,
+            "otherFunds": 0,
+            "retainedEarnings": -55713144,
+            "netIncome": -4509310,
+            "totalEquity": 372151276
+          },
+          "longTermLiabilities": {
+            "mortgageLoans": 0,
+            "bankLoans": 0,
+            "otherLongTermLiabilities": 0,
+            "totalLongTerm": 0
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 111500000,
+            "accountsPayable": 493552,
+            "memberDeposits": 572714,
+            "taxLiabilities": 138274,
+            "otherCurrentLiabilities": 177024,
+            "accruedExpenses": 1781966,
+            "deferredIncome": 0,
+            "totalCurrentLiabilities": 114663530
+          },
+          "totalEquityLiabilities": 486814806
+        }
+      }
+    }
+  ],
+  "multiYearOverview": [
+    {
+      "year": 2023,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -7237,
+      "savingsPerSqmTotalArea": 73,
+      "interestRateSensitivity": 12,
+      "debtPerSqmTotalArea": 6131
+    },
+    {
+      "year": 2022,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -4509,
+      "savingsPerSqmTotalArea": 231,
+      "interestRateSensitivity": 12,
+      "debtPerSqmTotalArea": 6186
+    },
+    {
+      "year": 2021,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -4509,
+      "savingsPerSqmTotalArea": 347,
+      "interestRateSensitivity": 13,
+      "debtPerSqmTotalArea": 6408
+    },
+    {
+      "year": 2020,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -2448,
+      "savingsPerSqmTotalArea": 335,
+      "interestRateSensitivity": 14,
+      "debtPerSqmTotalArea": 6852
+    }
+  ],
+  "maintenanceAndInvestments": {
+    "history": [
+      {
+        "year": 2023,
+        "description": "Stamspolning - vertikala och horisontella"
+      },
+      {
+        "year": 2023,
+        "description": "Genomgång fasad"
+      },
+      {
+        "year": 2023,
+        "description": "Plattläggning gång"
+      },
+      {
+        "year": 2023,
+        "description": "Avluftning tak"
+      },
+      {
+        "year": 2023,
+        "description": "Laddstolpar"
+      }
+    ],
+    "plannedWork": [],
+    "maintenancePlanUntil": 2024
+  }
+}

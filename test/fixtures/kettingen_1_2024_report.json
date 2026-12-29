@@ -1,0 +1,290 @@
+{
+  "reportYear": 2024,
+  "organizationInfo": {
+    "cooperativeName": "Brf Kettingen 1",
+    "organizationNumber": "702001-1156",
+    "numberOfApartments": 65,
+    "buildingYear": 1903,
+    "propertyDesignation": "Kättingen 34, Kättingen 33",
+    "valueYear": 2024,
+    "areaBreakdown": {
+      "residentialAreaSqm": 3791,
+      "rentalAreaSqm": 0,
+      "commercialAreaSqm": 151,
+      "garageAreaSqm": 0,
+      "totalAreaSqm": 4110
+    },
+    "garageSpaces": 0,
+    "fullValueInsurance": true,
+    "liabilityInsurance": true,
+    "aktaForening": true,
+    "groundLease": {
+      "hasGroundlease": false
+    },
+    "accountingRuleset": "K2"
+  },
+  "financialYears": [
+    {
+      "year": 2024,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 2359260,
+          "rentIncome": 674844,
+          "otherOperatingIncome": 24513
+        },
+        "operatingExpenses": {
+          "totalPropertyCosts": 2594302,
+          "depreciationTangibleAssets": 407575,
+          "totalOperatingExpenses": 3143439
+        },
+        "operatingIncome": -70256,
+        "financialItems": {
+          "interestIncome": 53673,
+          "interestExpenses": 303934,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": -320517,
+        "incomeTaxExpense": 0,
+        "netIncome": -320517
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "buildings": 9212072,
+              "land": 0,
+              "equipmentInstallations": 0,
+              "constructionInProgress": 0,
+              "totalTangible": 9212072
+            },
+            "financialAssets": {
+              "longTermDeposits": 0,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 0
+            },
+            "totalFixedAssets": 9212072
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 42890,
+              "otherReceivables": 2325339,
+              "prepaidExpenses": 146091,
+              "totalReceivables": 2514320
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 16717,
+            "totalCurrentAssets": 2531037
+          },
+          "totalAssets": 11743109
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 4081264,
+            "buildingFund": 3119136,
+            "otherFunds": 2608106,
+            "retainedEarnings": -6214670,
+            "netIncome": -320517,
+            "totalEquity": 3273319
+          },
+          "longTermLiabilities": {
+            "mortgageLoans": 4409464,
+            "totalLongTerm": 4409464
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 3168678,
+            "accountsPayable": 291656,
+            "taxLiabilities": 14561,
+            "accruedExpenses": 497361,
+            "otherCurrentLiabilities": 88070,
+            "totalCurrentLiabilities": 4060326
+          },
+          "totalEquityLiabilities": 11743109
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 2268463,
+          "rentIncome": 654426,
+          "otherOperatingIncome": 47371
+        },
+        "operatingExpenses": {
+          "totalPropertyCosts": 2566396,
+          "depreciationTangibleAssets": 412806,
+          "totalOperatingExpenses": 3106324
+        },
+        "operatingIncome": -136064,
+        "financialItems": {
+          "interestIncome": 47779,
+          "interestExpenses": 308878,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": -397163,
+        "incomeTaxExpense": 0,
+        "netIncome": -397163
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "buildings": 9619647,
+              "land": 0,
+              "equipmentInstallations": 0,
+              "constructionInProgress": 0,
+              "totalTangible": 9619647
+            },
+            "financialAssets": {
+              "longTermDeposits": 0,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 0
+            },
+            "totalFixedAssets": 9619647
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 42888,
+              "otherReceivables": 2391104,
+              "prepaidExpenses": 141542,
+              "totalReceivables": 2575534
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 18267,
+            "totalCurrentAssets": 2593801
+          },
+          "totalAssets": 12213448
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 4081264,
+            "buildingFund": 2734481,
+            "otherFunds": 2608106,
+            "retainedEarnings": -5432852,
+            "netIncome": -397163,
+            "totalEquity": 3593836
+          },
+          "longTermLiabilities": {
+            "totalLongTerm": 0
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 7675150,
+            "accountsPayable": 427895,
+            "taxLiabilities": 15790,
+            "accruedExpenses": 393207,
+            "otherCurrentLiabilities": 107570,
+            "totalCurrentLiabilities": 8619612
+          },
+          "totalEquityLiabilities": 12213448
+        }
+      }
+    }
+  ],
+  "multiYearOverview": [
+    {
+      "year": 2024,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -321,
+      "savingsPerSqmTotalArea": 21,
+      "debtPerSqmTotalArea": 1804,
+      "interestRateSensitivity": 3
+    },
+    {
+      "year": 2023,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -397,
+      "savingsPerSqmTotalArea": 47,
+      "debtPerSqmTotalArea": 1827,
+      "interestRateSensitivity": 3
+    },
+    {
+      "year": 2022,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -10,
+      "savingsPerSqmTotalArea": 155,
+      "debtPerSqmTotalArea": 1851,
+      "interestRateSensitivity": 4
+    },
+    {
+      "year": 2021,
+      "monetaryAmountUnit": "tkr",
+      "resultAfterFinancialItems": -604,
+      "savingsPerSqmTotalArea": 120,
+      "debtPerSqmTotalArea": 2222,
+      "interestRateSensitivity": 4
+    }
+  ],
+  "maintenanceAndInvestments": {
+    "maintenancePlanUntil": 2072,
+    "history": [
+      {
+        "year": 2024,
+        "description": "Reparation och utbyte av vissa rör i källaren"
+      },
+      {
+        "year": 2023,
+        "description": "Stamspolning kök och badrum"
+      },
+      {
+        "year": 2023,
+        "description": "OVK"
+      },
+      {
+        "year": 2021,
+        "description": "Förbättring av säkerhetsutrusning samt snörasskydd på tak"
+      },
+      {
+        "year": 2021,
+        "description": "Byte av portar mot Sankt Eriksgatan"
+      },
+      {
+        "year": 2019,
+        "description": "Stamspolning kök och badrum"
+      },
+      {
+        "year": 2019,
+        "description": "Granskning av gasinstallationer"
+      },
+      {
+        "year": 2017,
+        "description": "OVK"
+      },
+      {
+        "year": 2012,
+        "description": "Hissar"
+      },
+      {
+        "year": 2011,
+        "description": "Värmeanläggning"
+      },
+      {
+        "year": 2009,
+        "description": "Markanläggning"
+      },
+      {
+        "year": 2005,
+        "description": "Balkonger"
+      },
+      {
+        "year": 2002,
+        "description": "Fönsterrenovering"
+      },
+      {
+        "year": 2000,
+        "description": "Stambyte"
+      }
+    ],
+    "plannedWork": [
+      {
+        "year": 2025,
+        "description": "Renovering av fönster"
+      },
+      {
+        "year": 2025,
+        "description": "Målning av yttertak"
+      }
+    ]
+  }
+}

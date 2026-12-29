@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BRF Check Extracted Annual Report Input",
+  "description": "Structured annual report data passed to scripts/brf_calc.py rate.",
+  "type": "object",
+  "required": ["reportYear", "organizationInfo", "financialYears", "multiYearOverview", "maintenanceAndInvestments"],
+  "properties": {
+    "reportYear": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2050
+    },
+    "monetaryAmountUnit": {
+      "type": "string",
+      "enum": ["kr", "tkr"],
+      "default": "kr"
+    },
+    "organizationInfo": {
+      "type": "object",
+      "required": ["cooperativeName", "organizationNumber", "buildingYear", "areaBreakdown", "groundLease", "accountingRuleset"],
+      "properties": {
+        "cooperativeName": { "type": "string" },
+        "organizationNumber": { "type": "string", "description": "Format NNNNNN-NNNN" },
+        "numberOfApartments": { "type": "integer" },
+        "buildingYear": { "type": "integer" },
+        "propertyDesignation": {
+          "oneOf": [
+            { "type": "array", "items": { "type": "string" } },
+            { "type": "string" }
+          ]
+        },
+        "areaBreakdown": {
+          "type": "object",
+          "required": ["residentialAreaSqm"],
+          "properties": {
+            "residentialAreaSqm": { "type": "number" },
+            "rentalAreaSqm": { "type": "number", "default": 0 },
+            "commercialAreaSqm": { "type": "number", "default": 0 },
+            "garageAreaSqm": { "type": "number", "default": 0 },
+            "totalAreaSqm": { "type": "number", "default": 0 }
+          }
+        },
+        "garageSpaces": { "type": "integer", "default": 0 },
+        "electricCarChargingStations": { "type": "integer", "default": 0 },
+        "fullValueInsurance": { "type": "boolean", "default": false },
+        "liabilityInsurance": { "type": "boolean", "default": false },
+        "aktaForening": { "type": "boolean", "default": true },
+        "groundLease": {
+          "type": "object",
+          "required": ["hasGroundlease"],
+          "properties": {
+            "hasGroundlease": { "type": "boolean" },
+            "groundleaseRenegotiationYear": { "type": "integer" }
+          }
+        },
+        "accountingRuleset": { "type": "string", "description": "K3 or K2" },
+        "memberFees": {
+          "type": "object",
+          "properties": {
+            "includedInFee": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "financialYears": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Most recent year first (sorted automatically by year descending).",
+      "items": {
+        "type": "object",
+        "required": ["year", "incomeStatement", "balanceSheet"],
+        "properties": {
+          "year": { "type": "integer" },
+          "monetaryAmountUnit": { "type": "string", "enum": ["kr", "tkr"] },
+          "incomeStatement": {
+            "type": "object",
+            "required": ["operatingRevenue", "operatingExpenses"],
+            "properties": {
+              "operatingRevenue": {
+                "type": "object",
+                "required": ["annualMemberFees"],
+                "properties": {
+                  "annualMemberFees": {
+                    "type": "number",
+                    "description": "Sum of ALL mandatory member fees: base årsavgift plus mandatory supplements (bredband/TV, billed electricity/water/heating via IMD, etc.)."
+                  },
+                  "rentIncome": { "type": "number", "default": 0 },
+                  "parkingIncome": { "type": "number", "default": 0 },
+                  "otherOperatingIncome": { "type": "number", "default": 0 }
+                }
+              },
+              "operatingExpenses": {
+                "type": "object",
+                "required": ["totalOperatingExpenses"],
+                "properties": {
+                  "totalPropertyCosts": { "type": "number", "default": 0 },
+                  "plannedMaintenanceCost": {
+                    "type": "number",
+                    "default": 0,
+                    "description": "Positive amount for planned/periodic maintenance (planerat/periodiskt underhåll) expensed in the income statement."
+                  },
+                  "depreciationTangibleAssets": { "type": "number", "default": 0 },
+                  "totalOperatingExpenses": { "type": "number" }
+                }
+              },
+              "financialItems": {
+                "type": "object",
+                "properties": {
+                  "interestIncome": { "type": "number", "default": 0 },
+                  "interestExpenses": { "type": "number", "default": 0 }
+                }
+              },
+              "incomeAfterFinancialItems": { "type": "number" },
+              "netIncome": { "type": "number" },
+              "oneOffItems": {
+                "type": "array",
+                "description": "Material non-recurring income or expense items affecting the year's result (in this financial year's monetary unit). Positive = revenue/gain, negative = expense/loss.",
+                "items": {
+                  "type": "object",
+                  "required": ["description", "amount"],
+                  "properties": {
+                    "description": { "type": "string" },
+                    "amount": {
+                      "type": "number",
+                      "description": "Signed amount in the report/year monetary unit: positive for one-off revenue/gain, negative for one-off expense."
+                    }
+                  }
+                },
+                "default": []
+              }
+            }
+          },
+          "balanceSheet": {
+            "type": "object",
+            "properties": {
+              "assets": {
+                "type": "object",
+                "properties": {
+                  "totalAssets": { "type": "number", "default": 0 }
+                }
+              },
+              "equityLiabilities": {
+                "type": "object",
+                "properties": {
+                  "equity": {
+                    "type": "object",
+                    "properties": {
+                      "retainedEarnings": { "type": "number", "default": 0 },
+                      "totalEquity": { "type": "number", "default": 0 }
+                    }
+                  },
+                  "longTermLiabilities": {
+                    "type": "object",
+                    "properties": {
+                      "mortgageLoans": { "type": "number", "default": 0 },
+                      "bankLoans": { "type": "number", "default": 0 }
+                    }
+                  },
+                  "currentLiabilities": {
+                    "type": "object",
+                    "properties": {
+                      "liabilitiesToCreditInstitutions": { "type": "number", "default": 0 }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "cashFlowStatement": {
+            "type": "object",
+            "description": "Omit entirely if no kassaflödesanalys exists in the report.",
+            "properties": {
+              "monetaryAmountUnit": { "type": "string", "enum": ["kr", "tkr"] },
+              "operatingActivities": {
+                "type": "object",
+                "required": ["totalOperatingCashFlow"],
+                "properties": {
+                  "totalOperatingCashFlow": { "type": "number" }
+                }
+              },
+              "investingActivities": {
+                "type": "object",
+                "properties": {
+                  "totalInvestingCashFlow": { "type": "number" }
+                }
+              },
+              "financingActivities": {
+                "type": "object",
+                "properties": {
+                  "newLoans": { "type": "number", "default": 0 },
+                  "loanRepayment": { "type": "number", "default": 0 },
+                  "extraordinaryLoanRepayment": {
+                    "type": "number",
+                    "description": "Optional portion of loanRepayment that was a one-off extraordinary amortization (e.g., from selling a commercial unit or rental apartment), in this statement's monetary unit."
+                  },
+                  "extraordinaryLoanRepaymentNote": {
+                    "type": "string",
+                    "description": "Short Swedish explanation of the one-off amortization (e.g., 'Engångsamortering efter försäljning av lokal')."
+                  },
+                  "totalFinancingCashFlow": { "type": "number" }
+                }
+              },
+              "netCashFlow": { "type": "number" },
+              "openingBalance": { "type": "number" },
+              "closingBalance": { "type": "number" }
+            }
+          },
+          "debtSchedule": {
+            "type": "object",
+            "description": "Optional loan amortization details from the debt note (Not: Skulder till kreditinstitut).",
+            "properties": {
+              "monetaryAmountUnit": { "type": "string", "enum": ["kr", "tkr"] },
+              "debtInFiveYears": {
+                "type": "number",
+                "description": "Stated remaining debt maturing later than 5 years / projected debt in 5 years after planned amortization (in monetary unit)."
+              },
+              "plannedAnnualAmortization": {
+                "type": "number",
+                "description": "Explicitly stated planned annual amortization (positive amount, in monetary unit)."
+              },
+              "extraordinaryAmortization": {
+                "type": "number",
+                "description": "One-off extraordinary amortization during the year (positive or negative amount, in monetary unit)."
+              },
+              "extraordinaryAmortizationNote": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "multiYearOverview": {
+      "type": "array",
+      "description": "Yearly entries from flerårsöversikt. Per-sqm values are always in kr.",
+      "items": {
+        "type": "object",
+        "required": ["year"],
+        "properties": {
+          "year": { "type": "integer" },
+          "monetaryAmountUnit": { "type": "string", "enum": ["kr", "tkr"] },
+          "annualFeePerSqmResidentialArea": { "type": "number", "default": 0 },
+          "annualFeeRatioOfTotalIncome": { "type": "number", "default": 0 },
+          "resultAfterFinancialItems": { "type": "number", "default": 0 },
+          "savingsPerSqmTotalArea": { "type": "number", "default": 0 },
+          "energyCostPerSqmTotalArea": { "type": "number", "default": 0 },
+          "debtPerSqmTotalArea": { "type": "number", "default": 0 },
+          "debtPerSqmResidentialArea": { "type": "number", "default": 0 },
+          "interestRateSensitivity": { "type": "number", "default": 0 }
+        }
+      }
+    },
+    "maintenanceAndInvestments": {
+      "type": "object",
+      "properties": {
+        "hasMaintenancePlan": {
+          "type": "boolean",
+          "description": "Set true when the report states a maintenance plan exists, even if the end year is not stated."
+        },
+        "maintenancePlanUntil": {
+          "type": ["integer", "null"],
+          "description": "Final year covered by the maintenance plan (e.g. 2068), or null/omitted if not stated."
+        }
+      }
+    },
+    "thingsToConsider": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    }
+  }
+}

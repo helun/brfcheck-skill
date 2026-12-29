@@ -1,0 +1,18 @@
+{
+  "name": "brf-check",
+  "displayName": "BRF Check",
+  "version": "1.2.0",
+  "description": "Analysera svenska bostadsrättsföreningars årsredovisningar med Swedbanks sex betygskriterier (A+ till C), kassaflödesanalys, varningssignaler och personlig boendekostnadskalkyl.",
+  "author": {
+    "name": "BRF Check",
+    "url": "https://brfcheck.se"
+  },
+  "homepage": "https://brfcheck.se",
+  "repository": "https://github.com/helun/brfcheck-skill",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Analysera den bifogade årsredovisningen och ge föreningen ett BRF Check-betyg",
+    "Jämför de här två årsredovisningarna inför min budgivning",
+    "Räkna ut min månadskostnad och stresstesta räntan vid +1 % och +2 %"
+  ]
+}

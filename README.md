@@ -1,0 +1,68 @@
+# BRF Check Skill
+
+An open AI agent skill, deterministic Python calculator, and standalone HTML report generator for analyzing Swedish housing cooperative (*bostadsrättsförening* / BRF) annual reports (*årsredovisningar*) directly in **Claude**, **ChatGPT**, **Google Gemini**, and any `SKILL.md`-compatible agent.
+
+Website & install guide: **[https://brfcheck.se](https://brfcheck.se)**
+
+## What It Does
+
+- Evaluates a BRF's PDF *årsredovisning* against **Swedbank's and Sparbankerna's 6 criteria** and assigns a grade from **A+ to C** (with exact zero-dependency calculations in `brf_calc.py`).
+- Handles Swedish BRF accounting traps: mixed `kr`/`tkr` tables, short-term vs long-term credit-institution loans, one-off items (*engångsposter*) vs recurring savings, missing maintenance-plan end years, extraordinary amortization, and mandatory fee reconciliation.
+- Computes **cash-flow risk metrics** (*operativt kassaflöde/m²*, *likviditetsreserv i månader*, *amorteringsgrad*, *nyupplåningsgrad*) without altering the Swedbank grade.
+- Generates a self-contained, A4 print-ready **HTML report** (single BRF or side-by-side comparison) with light/dark mode and strict HTML escaping via `render_report.py`.
+- Offers an optional **personal mortgage & rate stress-test follow-up** (+1 % and +2 % interest rate scenarios) using Sweden's mortgage rules in force from April 1, 2026 (90 % LTV cap, removed debt-to-income surcharge, 2 % above 70 % LTV, 1 % above 50 % up to 70 % LTV).
+
+## Install
+
+### Agent Skills CLI (Claude Code, Antigravity, Codex, Gemini CLI, Cursor)
+
+```bash
+npx skills add helun/brfcheck-skill
+```
+
+### Claude Code Plugin
+
+```text
+/plugin marketplace add helun/brfcheck-skill
+/plugin install brf-check@brfcheck
+```
+
+### Claude.ai / Claude Desktop
+
+Download `brf-check-skill.zip` from [brfcheck.se](https://brfcheck.se/#installera) and upload it under **Customize → Skills**.
+
+### ChatGPT (Projects / Custom GPT) & Google Gemini (Gems)
+
+Copy the instructions from [`standalone-prompt.md`](./standalone-prompt.md) (kept under ChatGPT Custom GPT's 8 000-character limit) or from [brfcheck.se](https://brfcheck.se/#installera) and paste them into a ChatGPT Project, Custom GPT, or Gemini Gem.
+
+## Repository Contents (v1.2.0)
+
+```text
+skills/brf-check/
+├── SKILL.md                          # Canonical Agent Skill (agentskills.io)
+├── assets/
+│   └── report-template.html          # Standalone A4-printable HTML report template
+├── scripts/
+│   ├── brf_calc.py                   # Zero-dependency Python 3 rating & mortgage calculator
+│   └── render_report.py              # Zero-dependency Python 3 HTML report renderer
+└── references/
+    ├── swedbank-criteria.md          # Detailed criteria, edge cases, Swedish glossary
+    └── report-schema.json            # JSON input schema for brf_calc.py
+standalone-prompt.md                  # Condensed <8 000-char prompt for ChatGPT / Gemini / any chat
+plugin.json                           # Antigravity plugin manifest
+.claude-plugin/                       # Claude Code plugin & marketplace manifests
+assets/logo.svg                       # Plugin logo
+test/                                 # Zero-dependency Python unittest suite + real BRF fixtures
+```
+
+## Running Tests
+
+Requires Python 3 (standard library only, no packages to install):
+
+```bash
+python3 -m unittest discover -s test -v
+```
+
+## Disclaimer
+
+BRF Check is an open analytical aid for reading Swedish BRF annual reports. AI models can misread PDF tables or omit notes. Always verify figures directly against the association's official *årsredovisning* and consult the board or broker before making a purchase decision.

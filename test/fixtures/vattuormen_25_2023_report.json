@@ -1,0 +1,318 @@
+{
+  "reportYear": 2023,
+  "organizationInfo": {
+    "cooperativeName": "Brf Vattuormen 25",
+    "organizationNumber": "716418-0007",
+    "numberOfApartments": 12,
+    "buildingYear": 1924,
+    "propertyDesignation": "VATTUORMEN 25",
+    "valueYear": 1930,
+    "areaBreakdown": {
+      "residentialAreaSqm": 1854,
+      "rentalAreaSqm": 0,
+      "commercialAreaSqm": 222,
+      "garageAreaSqm": 0,
+      "totalAreaSqm": 2076
+    },
+    "garageSpaces": 0,
+    "fullValueInsurance": true,
+    "liabilityInsurance": true,
+    "aktaForening": true,
+    "groundLease": {
+      "hasGroundlease": false
+    },
+    "accountingRuleset": "K2",
+    "memberFees": {
+      "includedInFee": []
+    }
+  },
+  "financialYears": [
+    {
+      "year": 2023,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 621996,
+          "rentIncome": 633903,
+          "parkingIncome": 0,
+          "otherOperatingIncome": 2339
+        },
+        "operatingExpenses": {
+          "totalPropertyCosts": 698932,
+          "depreciationTangibleAssets": 74904,
+          "totalOperatingExpenses": 859845
+        },
+        "operatingIncome": 406788,
+        "financialItems": {
+          "interestIncome": 12980,
+          "interestExpenses": 105768,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": 314000,
+        "incomeTaxExpense": 0,
+        "netIncome": 314000
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "buildings": 1285483,
+              "land": 1743000,
+              "equipmentInstallations": 0,
+              "constructionInProgress": 0,
+              "totalTangible": 3028483
+            },
+            "financialAssets": {
+              "longTermDeposits": 2000,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 2000
+            },
+            "totalFixedAssets": 3030483
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 0,
+              "rentReceivables": 35438,
+              "taxReceivables": 0,
+              "otherReceivables": 36,
+              "prepaidExpenses": 0,
+              "totalReceivables": 35474
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 1194279,
+            "totalCurrentAssets": 1229753
+          },
+          "totalAssets": 4260236
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 3288960,
+            "buildingFund": 0,
+            "renovationFund": 0,
+            "otherFunds": 0,
+            "retainedEarnings": -2090751,
+            "netIncome": 314000,
+            "totalEquity": 1512209
+          },
+          "longTermLiabilities": {
+            "mortgageLoans": 0,
+            "bankLoans": 0,
+            "otherLongTermLiabilities": 0,
+            "totalLongTerm": 0
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 2400000,
+            "accountsPayable": 83519,
+            "taxLiabilities": 6748,
+            "memberDeposits": 0,
+            "accruedExpenses": 224802,
+            "deferredIncome": 0,
+            "otherCurrentLiabilities": 32959,
+            "totalCurrentLiabilities": 2748028
+          },
+          "totalEquityLiabilities": 4260236
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "incomeStatement": {
+        "operatingRevenue": {
+          "annualMemberFees": 622021,
+          "rentIncome": 578068,
+          "parkingIncome": 0,
+          "otherOperatingIncome": 2145
+        },
+        "operatingExpenses": {
+          "totalPropertyCosts": 709516,
+          "depreciationTangibleAssets": 74905,
+          "totalOperatingExpenses": 860143
+        },
+        "operatingIncome": 342151,
+        "financialItems": {
+          "interestIncome": 3322,
+          "interestExpenses": 46302,
+          "otherFinancialIncome": 0,
+          "otherFinancialExpenses": 0
+        },
+        "incomeAfterFinancialItems": 299171,
+        "incomeTaxExpense": 0,
+        "netIncome": 299171
+      },
+      "balanceSheet": {
+        "assets": {
+          "fixedAssets": {
+            "tangibleAssets": {
+              "buildings": 1360387,
+              "land": 1743000,
+              "equipmentInstallations": 0,
+              "constructionInProgress": 0,
+              "totalTangible": 3103387
+            },
+            "financialAssets": {
+              "longTermDeposits": 2000,
+              "otherLongTermReceivables": 0,
+              "totalFinancial": 2000
+            },
+            "totalFixedAssets": 3105387
+          },
+          "currentAssets": {
+            "shortTermReceivables": {
+              "memberReceivables": 0,
+              "rentReceivables": 0,
+              "taxReceivables": 0,
+              "otherReceivables": 288956,
+              "prepaidExpenses": 0,
+              "totalReceivables": 288956
+            },
+            "shortTermInvestments": 0,
+            "cashBank": 476595,
+            "totalCurrentAssets": 765551
+          },
+          "totalAssets": 3870938
+        },
+        "equityLiabilities": {
+          "equity": {
+            "memberContributions": 3288960,
+            "buildingFund": 0,
+            "renovationFund": 0,
+            "otherFunds": 0,
+            "retainedEarnings": -2389922,
+            "netIncome": 299171,
+            "totalEquity": 1198209
+          },
+          "longTermLiabilities": {
+            "mortgageLoans": 700000,
+            "bankLoans": 0,
+            "otherLongTermLiabilities": 0,
+            "totalLongTerm": 700000
+          },
+          "currentLiabilities": {
+            "liabilitiesToCreditInstitutions": 1700000,
+            "accountsPayable": 527721,
+            "taxLiabilities": 5908,
+            "memberDeposits": 0,
+            "accruedExpenses": 214100,
+            "deferredIncome": 0,
+            "otherCurrentLiabilities": -475000,
+            "totalCurrentLiabilities": 1972729
+          },
+          "totalEquityLiabilities": 3870938
+        }
+      }
+    }
+  ],
+  "multiYearOverview": [
+    {
+      "year": 2023,
+      "monetaryAmountUnit": "kronor",
+      "resultAfterFinancialItems": 314000,
+      "savingsPerSqmTotalArea": 187,
+      "debtPerSqmTotalArea": 1156,
+      "interestRateSensitivity": 3.86
+    },
+    {
+      "year": 2022,
+      "monetaryAmountUnit": "kronor",
+      "resultAfterFinancialItems": 299171,
+      "savingsPerSqmTotalArea": 180,
+      "debtPerSqmTotalArea": 1156,
+      "interestRateSensitivity": 0
+    },
+    {
+      "year": 2021,
+      "monetaryAmountUnit": "kronor",
+      "resultAfterFinancialItems": 331980,
+      "savingsPerSqmTotalArea": 196,
+      "debtPerSqmTotalArea": 1385,
+      "interestRateSensitivity": 0
+    },
+    {
+      "year": 2020,
+      "monetaryAmountUnit": "kronor",
+      "resultAfterFinancialItems": 66494,
+      "savingsPerSqmTotalArea": 186,
+      "debtPerSqmTotalArea": 2162,
+      "interestRateSensitivity": 0
+    }
+  ],
+  "maintenanceAndInvestments": {
+    "maintenancePlanUntil": 2050,
+    "history": [
+      {
+        "year": 1989,
+        "description": "Elstambyte"
+      },
+      {
+        "year": 1992,
+        "description": "Rörstambyte"
+      },
+      {
+        "year": 1993,
+        "description": "Rörstambyte"
+      },
+      {
+        "year": 1994,
+        "description": "Vindsexploatering - Två nya lägenheter"
+      },
+      {
+        "year": 2000,
+        "description": "Omputsning av fasad - Fasad mot gården, Nya balkonger - Till 7 av lägenheterna"
+      },
+      {
+        "year": 2002,
+        "description": "Tätning av imkanaler från kök"
+      },
+      {
+        "year": 2003,
+        "description": "Tätning av rökkanaler v 1-5"
+      },
+      {
+        "year": 2007,
+        "description": "Renovering av värmesystem - Ny undercentral"
+      },
+      {
+        "year": 2008,
+        "description": "Renovering av hiss"
+      },
+      {
+        "year": 2009,
+        "description": "Nya balkonger - Till 3 av lägenheterna"
+      },
+      {
+        "year": 2010,
+        "description": "Renovering av källare - Nytt golv i NO hörnet"
+      },
+      {
+        "year": 2012,
+        "description": "Renovering av källare - Återställande efter översvämning, Renovering av fönster"
+      },
+      {
+        "year": 2013,
+        "description": "Målning av trapphus och lägenhetsdörrar, Renovering av källare - Nytt golv i NV delen av källaren"
+      },
+      {
+        "year": 2014,
+        "description": "Mur - Ny stödmur på gården mot grannen på Garvar Lundins Gränd"
+      },
+      {
+        "year": 2015,
+        "description": "Fasad - Putsning av fasad mot gatan, Tak - Takomläggning"
+      },
+      {
+        "year": 2016,
+        "description": "Trädgård - Allmän upprustning"
+      },
+      {
+        "year": 2020,
+        "description": "Relining avloppsledning källare / markplan"
+      }
+    ],
+    "plannedWork": [
+      {
+        "year": 2024,
+        "description": "Målning fönster (besiktning kommer ske innan målning sker), Vädringsbalkonger (besiktning kommer ske innan åtgärd)"
+      }
+    ]
+  }
+}

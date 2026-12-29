@@ -1,0 +1,16 @@
+{
+  "name": "brfcheck",
+  "description": "BRF Check agent skills for analyzing Swedish housing cooperative (BRF) annual reports.",
+  "owner": {
+    "name": "BRF Check",
+    "email": "henrikbd@hey.com"
+  },
+  "plugins": [
+    {
+      "name": "brf-check",
+      "description": "Analyze Swedish BRF annual reports (årsredovisningar) with A+ to C ratings, cash-flow metrics, warning signals, and buyer cost stress tests.",
+      "source": "./",
+      "version": "1.2.0"
+    }
+  ]
+}
