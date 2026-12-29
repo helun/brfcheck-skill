@@ -21,7 +21,7 @@
     "bostadsratt",
     "arsredovisning",
     "real-estate",
-    "finance",
-    "swedbank"
-  ]
+    "finance"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
