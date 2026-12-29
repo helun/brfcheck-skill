@@ -31,9 +31,15 @@ npx skills add helun/brfcheck-skill
 
 Download `brf-check-skill.zip` from [brfcheck.se](https://brfcheck.se/#installera) and upload it under **Customize → Skills**.
 
-### ChatGPT (Projects / Custom GPT) & Google Gemini (Gems)
+### Gemini CLI Extension
 
-Copy the instructions from [`standalone-prompt.md`](./standalone-prompt.md) (kept under ChatGPT Custom GPT's 8 000-character limit) or from [brfcheck.se](https://brfcheck.se/#installera) and paste them into a ChatGPT Project, Custom GPT, or Gemini Gem.
+```bash
+gemini extensions install https://github.com/helun/brfcheck-skill
+```
+
+### ChatGPT (Projects) & Google Gemini (Gems)
+
+Copy the instructions from [`standalone-prompt.md`](./standalone-prompt.md) (kept under 8 000 characters) or from [brfcheck.se](https://brfcheck.se/#installera) and paste them into a ChatGPT Project or Gemini Gem.
 
 ## Repository Contents (v1.2.0)
 
@@ -50,10 +56,17 @@ skills/brf-check/
     └── report-schema.json            # JSON input schema for brf_calc.py
 standalone-prompt.md                  # Condensed <8 000-char prompt for ChatGPT / Gemini / any chat
 plugin.json                           # Antigravity plugin manifest
-.claude-plugin/                       # Claude Code plugin & marketplace manifests
-assets/logo.svg                       # Plugin logo
+gemini-extension.json                 # Gemini CLI extension manifest
+.claude-plugin/                       # Claude Code & Claude Directory plugin manifests
+.codex-plugin/                        # OpenAI ChatGPT & Codex plugin manifest
+assets/logo.svg & assets/logo.png     # Plugin logos
 test/                                 # Zero-dependency Python unittest suite + real BRF fixtures
+LICENSE                               # MIT License
 ```
+
+## Data Handling & Privacy
+
+BRF Check runs entirely inside your chosen AI environment using local Python standard-library scripts (`brf_calc.py` and `render_report.py`). It makes **no network requests**, requires **no API keys or accounts**, and never sends your uploaded PDF annual reports to BRF Check servers.
 
 ## Running Tests
 

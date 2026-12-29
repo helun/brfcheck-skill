@@ -1,0 +1,38 @@
+{
+  "name": "brf-check",
+  "version": "1.2.0",
+  "description": "Analyze Swedish housing cooperative (BRF) annual reports using Swedbank's 6-criteria rating model (A+ to C), cash-flow risk metrics, standalone A4 HTML reports, and personal mortgage stress tests.",
+  "author": {
+    "name": "BRF Check",
+    "email": "henrikbd@hey.com",
+    "url": "https://brfcheck.se"
+  },
+  "homepage": "https://brfcheck.se",
+  "repository": "https://github.com/helun/brfcheck-skill",
+  "license": "MIT",
+  "keywords": [
+    "brf",
+    "sweden",
+    "bostadsratt",
+    "arsredovisning",
+    "real-estate",
+    "finance"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "BRF Check",
+    "shortDescription": "Analysera svenska BRF-årsredovisningar med betyg A+ till C",
+    "longDescription": "Utvärderar svenska bostadsrättsföreningars årsredovisningar mot Swedbanks och Sparbankernas sex betygskriterier (A+ till C), räknar ut kassaflödesnyckeltal och engångsposter, genererar en fristående A4-rapport i HTML samt beräknar personlig boendekostnad och räntekänslighet enligt bolånereglerna från 1 april 2026.",
+    "developerName": "BRF Check",
+    "category": "Finance",
+    "websiteURL": "https://brfcheck.se",
+    "privacyPolicyURL": "https://brfcheck.se/anvandarvillkor",
+    "termsOfServiceURL": "https://brfcheck.se/anvandarvillkor",
+    "defaultPrompt": [
+      "Analysera den bifogade årsredovisningen och ge föreningen ett BRF Check-betyg",
+      "Jämför de här två årsredovisningarna inför min budgivning",
+      "Räkna ut min månadskostnad och stresstesta räntan vid +1 % och +2 %"
+    ],
+    "logo": "./assets/logo.png"
+  }
+}

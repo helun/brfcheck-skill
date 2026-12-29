@@ -1,0 +1,6 @@
+{
+  "name": "brf-check",
+  "version": "1.2.0",
+  "description": "Analysera svenska bostadsrättsföreningars årsredovisningar med Swedbanks sex betygskriterier (A+ till C), kassaflödesanalys, HTML-rapport och boendekostnadskalkyl.",
+  "contextFileName": "skills/brf-check/SKILL.md"
+}
