@@ -27,9 +27,11 @@ npx skills add helun/brfcheck-skill
 /plugin install brf-check@brfcheck
 ```
 
-### Claude.ai / Claude Desktop
+### Claude.ai / Claude Desktop / Cowork (One-Click Official Directory)
 
-Download `brf-check-skill.zip` from [brfcheck.se](https://brfcheck.se/#installera) and upload it under **Customize → Skills**.
+Install directly from the **[Claude Plugin Directory](https://claude.ai/customize/plugins/id/b91a71ec-ef2e-4708-835e-b1642a0cf228%40anthropic-plugin-directory)**.
+
+*(Want the bundled Python calculator and standalone A4 HTML report generator in Claude.ai / Claude Desktop? Download `brf-check-skill.zip` from [brfcheck.se](https://brfcheck.se/#installera) and upload it under **Customize → Skills**.)*
 
 ### Gemini CLI Extension
 
