@@ -1,5 +1,6 @@
 {
   "name": "brf-check",
+  "displayName": "BRF Check",
   "version": "1.2.0",
   "description": "Analyzes Swedish housing cooperative (BRF) annual reports using Swedbank's 6-criteria rating model (A+ to C), cash-flow risk metrics, warning signals, standalone A4 HTML reports, and personal mortgage stress tests.",
   "author": {
@@ -9,6 +10,10 @@
   },
   "homepage": "https://brfcheck.se",
   "repository": "https://github.com/helun/brfcheck-skill",
+  "documentationUrl": "https://brfcheck.se/betyg",
+  "privacyPolicyUrl": "https://brfcheck.se/anvandarvillkor",
+  "termsOfServiceUrl": "https://brfcheck.se/anvandarvillkor",
+  "supportUrl": "https://github.com/helun/brfcheck-skill/issues",
   "license": "MIT",
   "keywords": [
     "brf",
