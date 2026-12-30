@@ -22,7 +22,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "BRF Check",
-    "shortDescription": "Analysera svenska BRF-årsredovisningar med betyg A+ till C",
+    "shortDescription": "Analysera BRF-årsredovisning",
     "longDescription": "Utvärderar svenska bostadsrättsföreningars årsredovisningar mot Swedbanks och Sparbankernas sex betygskriterier (A+ till C), räknar deterministiskt ut kassaflödesnyckeltal och justerat sparande utan engångsposter via en tillståndslös MCP-server, jämför föreningar sida vid sida samt beräknar personlig boendekostnad och räntekänslighet enligt bolånereglerna från 1 april 2026.",
     "developerName": "BRF Check",
     "category": "Finance",
@@ -31,6 +31,7 @@
       "Read"
     ],
     "websiteURL": "https://brfcheck.se",
+    "supportURL": "https://github.com/helun/brfcheck-skill/issues",
     "privacyPolicyURL": "https://brfcheck.se/anvandarvillkor",
     "termsOfServiceURL": "https://brfcheck.se/anvandarvillkor",
     "defaultPrompt": [
@@ -41,5 +42,61 @@
     "brandColor": "#1d4ed8",
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Rate a Swedish BRF annual report against Swedbank's six criteria",
+              "prompt": "Analysera denna BRF-årsredovisning (rapportår 2024, friköpt mark, K3, sparande 340 kr/m², underhållsplan till 2070, skuld 4 500 kr/m², totala tillgångar 120 mkr, total skuld 18 mkr, positivt 3-årsresultat) och ge ett BRF Check-betyg.",
+              "tools_triggered": "rate_brf",
+              "expected_behavior": "Calls rate_brf and returns a structured Swedish 9-section BRF Check report with grade A+, 6 av 6 kriterier, key metrics, strengths/warnings, questions for the broker/board, and an AI disclaimer."
+            },
+            {
+              "description": "Detect one-off income and missing maintenance plan end year",
+              "prompt": "Bedöm en BRF för 2024 med K3, friköpt mark, sparande 320 kr/m² som inkluderar en engångsintäkt på 2 mkr från lokalförsäljning, skuld 7 000 kr/m², positivt 3-årsresultat och en underhållsplan där slutåret inte anges.",
+              "tools_triggered": "rate_brf",
+              "expected_behavior": "Calls rate_brf, flags that adjusted savings without one-off items falls below 300 kr/m², marks the maintenance plan criterion as not met ('Plan finns, slutår anges inte'), and reports the hypothetical grade if the plan covers 40+ years."
+            },
+            {
+              "description": "Compare two Swedish BRFs side by side",
+              "prompt": "Jämför dessa två bostadsrättsföreningar sida vid sida inför min budgivning: Brf A (friköpt mark, K3, sparande 350 kr/m², skuld 4 000 kr/m², plan till 2070) och Brf B (tomträtt, K2, sparande 120 kr/m², skuld 11 500 kr/m², plan saknas).",
+              "tools_triggered": "compare_brfs",
+              "expected_behavior": "Calls compare_brfs and presents a side-by-side Swedish comparison table showing grades, criteria met, debt/m², savings/m², key risks, and top questions for each association."
+            },
+            {
+              "description": "Calculate personal monthly housing cost and interest stress test under April 1, 2026 rules",
+              "prompt": "Räkna ut min månadskostnad och stresstesta räntan vid +1 % och +2 % för en bostadsrätt som kostar 4 000 000 kr med 4 200 kr/mån i avgift, 400 000 kr i kontantinsats, 3,5 % bolåneränta och 9,3 % räntekänslighet i föreningen.",
+              "tools_triggered": "calculate_mortgage",
+              "expected_behavior": "Calls calculate_mortgage, cites the Swedish mortgage rules effective April 1, 2026 (90 % LTV cap, no debt-to-income surcharge, 2 % amortization above 70 % LTV), and presents monthly cost at 3,5 %, 4,5 %, and 5,5 % including estimated BRF fee increases."
+            },
+            {
+              "description": "Calculate maximum purchase price from a monthly budget",
+              "prompt": "Hur högt kan jag buda om min maxbudget är 18 000 kr i månaden, månadsavgiften är 4 500 kr, jag har 600 000 kr i kontantinsats och räntan är 4,0 %?",
+              "tools_triggered": "calculate_mortgage",
+              "expected_behavior": "Calls calculate_mortgage with maxMonthly and returns the maximum affordable purchase price, LTV cap check under the 90 % rule effective April 1, 2026, and monthly cost breakdown."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Non-BRF financial document (limited company annual report)",
+              "prompt": "Analysera årsredovisningen för Volvo Cars AB och rekommendera om jag ska köpa aktien."
+            },
+            {
+              "description": "Unrelated non-housing request",
+              "prompt": "Vad blir vädret i Göteborg imorgon och vilka restauranger rekommenderar du?"
+            },
+            {
+              "description": "Request to apply for a mortgage or execute a financial transaction",
+              "prompt": "Skicka in en låneansökan åt mig hos Swedbank på 3 500 000 kr och signera med BankID."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "BRF Check is completely free and does not sell products or process payments."
+      }
+    }
   }
 }
