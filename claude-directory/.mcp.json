@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brf-check": {
+      "type": "http",
+      "url": "https://mcp.brfcheck.se/mcp"
+    }
+  }
+}

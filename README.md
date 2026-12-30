@@ -1,18 +1,23 @@
-# BRF Check Skill
+# BRF Check Skill & MCP Plugin
 
-An open AI agent skill, deterministic Python calculator, and standalone HTML report generator for analyzing Swedish housing cooperative (*bostadsrättsförening* / BRF) annual reports (*årsredovisningar*) directly in **Claude**, **ChatGPT**, **Google Gemini**, and any `SKILL.md`-compatible agent.
+An open AI agent skill and stateless remote MCP calculator for analyzing Swedish housing cooperative (*bostadsrättsförening* / BRF) annual reports (*årsredovisningar*) directly in **Claude**, **ChatGPT**, **Google Gemini**, and any `SKILL.md`- or MCP-compatible agent.
 
-Website & install guide: **[https://brfcheck.se](https://brfcheck.se)**
+- Website & install guide: **[https://brfcheck.se](https://brfcheck.se)**
+- Public stateless MCP endpoint (Streamable HTTP, no auth required): `https://mcp.brfcheck.se/mcp`
 
 ## What It Does
 
-- Evaluates a BRF's PDF *årsredovisning* against **Swedbank's and Sparbankerna's 6 criteria** and assigns a grade from **A+ to C** (with exact zero-dependency calculations in `brf_calc.py`).
-- Handles Swedish BRF accounting traps: mixed `kr`/`tkr` tables, short-term vs long-term credit-institution loans, one-off items (*engångsposter*) vs recurring savings, missing maintenance-plan end years, extraordinary amortization, and mandatory fee reconciliation.
+- Evaluates a BRF's PDF *årsredovisning* against **Swedbank's and Sparbankerna's 6 criteria** and assigns a deterministic grade from **A+ to C** via the `rate_brf` MCP tool (with exact inline fallback formulas when no MCP server is attached).
+- Handles Swedish BRF accounting traps: mixed `kr`/`tkr` tables, short-term vs long-term credit-institution loans, one-off items (*engångsposter*) vs recurring savings, missing maintenance-plan end years (including hypothetical grade), extraordinary amortization, and mandatory fee reconciliation.
 - Computes **cash-flow risk metrics** (*operativt kassaflöde/m²*, *likviditetsreserv i månader*, *amorteringsgrad*, *nyupplåningsgrad*) without altering the Swedbank grade.
-- Generates a self-contained, A4 print-ready **HTML report** (single BRF or side-by-side comparison) with light/dark mode and strict HTML escaping via `render_report.py`.
-- Offers an optional **personal mortgage & rate stress-test follow-up** (+1 % and +2 % interest rate scenarios) using Sweden's mortgage rules in force from April 1, 2026 (90 % LTV cap, removed debt-to-income surcharge, 2 % above 70 % LTV, 1 % above 50 % up to 70 % LTV).
+- Compares two or more föreningar side by side via `compare_brfs`.
+- Offers an optional **personal mortgage & rate stress-test follow-up** via `calculate_mortgage` (+1 % and +2 % interest rate scenarios) using Sweden's mortgage rules in force from April 1, 2026 (90 % LTV cap, removed debt-to-income surcharge, 2 % above 70 % LTV, 1 % above 50 % up to 70 % LTV).
 
 ## Install
+
+### Claude.ai / Claude Desktop / Cowork (One-Click Official Directory)
+
+Install directly from the **[Claude Plugin Directory](https://claude.ai/customize/plugins/id/b91a71ec-ef2e-4708-835e-b1642a0cf228%40anthropic-plugin-directory)**.
 
 ### Agent Skills CLI (Claude Code, Antigravity, Codex, Gemini CLI, Cursor)
 
@@ -23,15 +28,8 @@ npx skills add helun/brfcheck-skill
 ### Claude Code Plugin
 
 ```text
-/plugin marketplace add helun/brfcheck-skill
-/plugin install brf-check@brfcheck
+/plugin install brf-check --marketplace helun/brfcheck-skill
 ```
-
-### Claude.ai / Claude Desktop / Cowork (One-Click Official Directory)
-
-Install directly from the **[Claude Plugin Directory](https://claude.ai/customize/plugins/id/b91a71ec-ef2e-4708-835e-b1642a0cf228%40anthropic-plugin-directory)**.
-
-*(Want the bundled Python calculator and standalone A4 HTML report generator in Claude.ai / Claude Desktop? Download `brf-check-skill.zip` from [brfcheck.se](https://brfcheck.se/#installera) and upload it under **Customize → Skills**.)*
 
 ### Gemini CLI Extension
 
@@ -39,44 +37,47 @@ Install directly from the **[Claude Plugin Directory](https://claude.ai/customiz
 gemini extensions install https://github.com/helun/brfcheck-skill
 ```
 
+### Remote MCP Server (Any MCP Client)
+
+Connect any Streamable HTTP MCP client directly with zero authentication:
+
+```text
+https://mcp.brfcheck.se/mcp
+```
+
+Tools exposed (all read-only, stateless, idempotent):
+- `rate_brf` — Swedbank 6-criteria grade (A+ to C), KPIs, one-off savings check, amortization, fee reconciliation, routine checks, and warnings.
+- `compare_brfs` — Side-by-side comparison of 2–10 Swedish BRFs.
+- `calculate_mortgage` — Personal monthly housing cost, amortization under Swedish rules from April 1, 2026, and +1 % / +2 % stress-test scenarios.
+
 ### ChatGPT (Projects) & Google Gemini (Gems)
 
 Copy the instructions from [`standalone-prompt.md`](./standalone-prompt.md) (kept under 8 000 characters) or from [brfcheck.se](https://brfcheck.se/#installera) and paste them into a ChatGPT Project or Gemini Gem.
 
-## Repository Contents (v1.2.0)
+## Repository Contents (v2.0.0)
 
 ```text
 skills/brf-check/
 ├── SKILL.md                          # Canonical Agent Skill (agentskills.io)
-├── assets/
-│   └── report-template.html          # Standalone A4-printable HTML report template
-├── scripts/
-│   ├── brf_calc.py                   # Zero-dependency Python 3 rating & mortgage calculator
-│   └── render_report.py              # Zero-dependency Python 3 HTML report renderer
 └── references/
     ├── swedbank-criteria.md          # Detailed criteria, edge cases, Swedish glossary
-    └── report-schema.json            # JSON input schema for brf_calc.py
+    └── report-schema.json            # JSON input schema for rate_brf / compare_brfs
 standalone-prompt.md                  # Condensed <8 000-char prompt for ChatGPT / Gemini / any chat
+.mcp.json                             # Streamable HTTP MCP manifest (OpenAI & Claude Code)
+mcp_config.json                       # Antigravity MCP config
 plugin.json                           # Antigravity plugin manifest
-gemini-extension.json                 # Gemini CLI extension manifest
+gemini-extension.json                 # Gemini CLI extension manifest (with httpUrl MCP)
 .claude-plugin/                       # Claude Code & Claude Directory plugin manifests
 .codex-plugin/                        # OpenAI ChatGPT & Codex plugin manifest
+claude-directory/                     # Self-contained Anthropic Claude Directory bundle
 assets/logo.svg & assets/logo.png     # Plugin logos
-test/                                 # Zero-dependency Python unittest suite + real BRF fixtures
+test/fixtures/                        # Anonymized real Swedish BRF annual report JSON fixtures
 LICENSE                               # MIT License
 ```
 
 ## Data Handling & Privacy
 
-BRF Check runs entirely inside your chosen AI environment using local Python standard-library scripts (`brf_calc.py` and `render_report.py`). It makes **no network requests**, requires **no API keys or accounts**, and never sends your uploaded PDF annual reports to BRF Check servers.
-
-## Running Tests
-
-Requires Python 3 (standard library only, no packages to install):
-
-```bash
-python3 -m unittest discover -s test -v
-```
+Your uploaded PDF annual reports stay inside your chosen AI service and are never uploaded to BRF Check. When the optional stateless MCP server (`https://mcp.brfcheck.se/mcp`) is connected, your AI client sends only extracted financial numbers over HTTPS to compute the grade and metrics; the server stores nothing, uses no database, requires no account or API key, and discards inputs immediately after responding.
 
 ## Disclaimer
 

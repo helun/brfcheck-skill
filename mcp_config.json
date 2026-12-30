@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "brf-check": {
+      "serverUrl": "https://mcp.brfcheck.se/mcp"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "name": "brf-check",
   "displayName": "BRF Check",
-  "version": "1.2.0",
-  "description": "Analyzes Swedish housing cooperative (BRF) annual reports using Swedbank's 6-criteria rating model (A+ to C), cash-flow and one-off analysis, side-by-side comparisons, and personal mortgage stress tests.",
+  "version": "2.0.0",
+  "description": "Analyzes Swedish housing cooperative (BRF) annual reports using Swedbank's 6-criteria rating model (A+ to C), deterministic MCP calculation tools, cash-flow and one-off analysis, side-by-side comparisons, and personal mortgage stress tests.",
   "author": {
     "name": "BRF Check",
     "email": "henrikbd@hey.com",
@@ -23,5 +23,6 @@
     "real-estate",
     "finance"
   ],
+  "mcpServers": "./.mcp.json",
   "icon": ".claude-plugin/icon.png"
 }

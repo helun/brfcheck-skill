@@ -13,6 +13,7 @@ Install directly from the Claude Directory, or in Claude Code with one step:
 ## What BRF Check Evaluates
 
 - **Swedbank and Sparbankerna 6-criteria rating (A+ to C):** Land ownership (*friköpt mark* vs *tomträtt*), K3 accounting (*komponentavskrivning*), annual savings per square meter (threshold 300 kr/m²), 40-year maintenance plan coverage (distinguishing missing plan, plan without stated end year plus hypothetical grade, and plan with end year), debt per square meter residential area (threshold 10 000 kr/m²), and positive accumulated 3-year result.
+- **Deterministic MCP calculations:** Connects to the open, stateless BRF Check MCP server (`https://mcp.brfcheck.se/mcp`) offering three strictly read-only tools (`rate_brf`, `compare_brfs`, and `calculate_mortgage`) so grades, KPIs, adjusted savings, and stress tests are computed without LLM rounding errors.
 - **One-off item and savings analysis:** Separates recurring operating strength from one-off income or expenses (such as insurance payouts or premise sales) and warns if adjusted savings crosses the 300 kr/m² benchmark.
 - **Cash-flow and amortization signals:** Computes operating cash flow per square meter, liquidity reserve in months, extraordinary one-off repayments, planned annual amortization from 5-year debt notes, and mandatory fee reconciliation (base fee plus broadband, electricity, water, and heating supplements).
 - **Swedish building and red-flag checks:** Highlights planned fee increases, upcoming major renovations, short-term loan maturity concentration, *oäkta förening* status, *enstegstätad fasad* (1990–2009), and radon checks (1929–1977).
@@ -24,7 +25,7 @@ Attach one or more Swedish BRF annual report PDFs in Claude and ask for a BRF Ch
 
 ## Data Handling and Privacy
 
-This community plugin (v1.2.0) contains only Markdown instructions, reference tables, and a static logo image. It includes no executable scripts, makes no external network calls, requires no account or API key, and never uploads your documents to BRF Check servers.
+This community plugin (v2.0.0) contains only Markdown instructions, reference files, a static logo image, and a connection to the stateless calculation MCP server at `https://mcp.brfcheck.se/mcp`. Your uploaded PDF documents stay inside Claude and are never sent to BRF Check. Only extracted numeric figures are passed to the MCP server for immediate calculation and discarded after the response. No account, API key, cookies, or database storage are used.
 
 For the full methodology, Swedish glossary, and additional formats, visit [brfcheck.se](https://brfcheck.se).
 

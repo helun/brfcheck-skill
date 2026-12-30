@@ -1,6 +1,11 @@
 {
   "name": "brf-check",
-  "version": "1.2.0",
-  "description": "Analysera svenska bostadsrättsföreningars årsredovisningar med Swedbanks sex betygskriterier (A+ till C), kassaflödesanalys, HTML-rapport och boendekostnadskalkyl.",
-  "contextFileName": "skills/brf-check/SKILL.md"
+  "version": "2.0.0",
+  "description": "Analysera svenska bostadsrättsföreningars årsredovisningar med Swedbanks sex betygskriterier (A+ till C), kassaflödesanalys och boendekostnadskalkyl via MCP.",
+  "contextFileName": "skills/brf-check/SKILL.md",
+  "mcpServers": {
+    "brf-check": {
+      "httpUrl": "https://mcp.brfcheck.se/mcp"
+    }
+  }
 }

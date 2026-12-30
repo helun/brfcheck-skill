@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BRF Check Extracted Annual Report Input",
-  "description": "Structured annual report data passed to scripts/brf_calc.py rate.",
+  "description": "Structured annual report data passed to the BRF Check MCP rate_brf tool (or compare_brfs).",
   "type": "object",
   "required": ["reportYear", "organizationInfo", "financialYears", "multiYearOverview", "maintenanceAndInvestments"],
   "properties": {
